@@ -1,0 +1,30 @@
+#Spring配置
+spring:
+  #MySQL数据库配置
+  datasource:
+    #url
+    url: jdbc:mysql://localhost:3306/smbms_db?useSSL=false&serverTimezone=UTC
+    #MySQL驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    #用户名
+    username: root
+    #密码
+    password: 123456
+    #druid数据源
+    type: com.alibaba.druid.pool.DruidDataSource
+    #druid数据源配置
+    druid:
+      #最小连接数
+      min-idle: 10
+      #最大激活数
+      max-active: 100
+      #初始化连接数
+      initial-size: 20
+
+mybatis-plus:
+  type-aliases-package: com.cjdx.supermarket.entity ,  com.cjdx.supermarket.entity.vo #指定别名实体类的包
+  mapper-locations: classpath:mapper/*.xml  #指定Mapper映射文件的路径
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 指定日志
+    map-underscore-to-camel-case: false
+    #开启驼峰命名

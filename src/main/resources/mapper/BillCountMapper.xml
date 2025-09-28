@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cjdx.supermarket.mapper.BillCountMapper">
+    <select id="statBillCount" resultType="billCount">
+        SELECT
+            (SELECT COUNT(*) FROM smbms_bill WHERE DATE(creationdate) = CURDATE()) AS todaycount,
+            (SELECT COUNT(*) FROM smbms_bill WHERE DATE(creationdate) = DATE_SUB(CURDATE(), INTERVAL 1 DAY)) AS yesterdaycount,
+            (SELECT COUNT(*) FROM smbms_bill WHERE YEARWEEK(creationdate, 1) = YEARWEEK(CURDATE(), 1)) AS weekcount,
+            (SELECT COUNT(*) FROM smbms_bill WHERE YEAR(creationdate) = YEAR(CURDATE()) AND MONTH(creationdate) = MONTH(CURDATE())) AS monthcount;
+
+
+    </select>
+
+
+</mapper>
